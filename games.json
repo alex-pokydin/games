@@ -9,5 +9,16 @@
     "cover": "martyn/cover.jpg",
     "tile": "martyn/tile.jpg",
     "focus": "62% 50%"
+  },
+  {
+    "id": "martyn-vr",
+    "path": "martyn-vr/",
+    "title": "Мартин у VR",
+    "sub": "Для шолома Meta Quest 3",
+    "text": "Та сама пригода зсередини: розведіть руки, змахніть і летіть над Чорноморськом. Руки — це крила, місто навколо, дядько Моня поруч.",
+    "facts": ["справжня VR-гра", "Quest 3 і 3S", "просто в браузері шолома"],
+    "cover": "martyn-vr/cover.jpg",
+    "tile": "martyn-vr/tile.jpg",
+    "focus": "56% 45%"
   }
 ]
