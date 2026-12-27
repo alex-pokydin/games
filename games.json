@@ -20,5 +20,16 @@
     "cover": "martyn-vr/cover.jpg",
     "tile": "martyn-vr/tile.jpg",
     "focus": "56% 45%"
+  },
+  {
+    "id": "martyn-free",
+    "path": "martyn-free/",
+    "title": "Мартин: вільний політ",
+    "sub": "Для шолома Meta Quest 3",
+    "text": "Без завдань і поспіху. Оберіть пору року, погоду й годину та літайте над Чорноморськом: квітучі сади, літній пляж, крига на лимані, сходи й заходи сонця.",
+    "facts": ["вільний політ у VR", "чотири пори року", "десять видів погоди", "Quest 3 і 3S"],
+    "cover": "martyn-free/cover.jpg",
+    "tile": "martyn-free/tile.jpg",
+    "focus": "50% 45%"
   }
 ]
