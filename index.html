@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ігротека</title>
+<meta name="description" content="Ігри, які запускаються просто в браузері. Оберіть гру й натисніть «Грати».">
+<meta name="theme-color" content="#0b3a47">
+<meta property="og:title" content="Ігротека">
+<meta property="og:description" content="Ігри, які запускаються просто в браузері.">
+<meta property="og:image" content="https://alex-pokydin.github.io/games/martyn/cover.jpg">
+<link rel="icon" href="martyn/icon-192.png">
+<link rel="preload" as="image" href="martyn/cover.jpg">
+<style>
+@font-face{font-family:RC;font-weight:100 900;font-display:swap;src:url(font-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:RC;font-weight:100 900;font-display:swap;src:url(font-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:dark;--sea:#0b3a47;--ink:#fff;--soft:#d5e6e8;--beak:#ffc629;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.5 RC,"Roboto Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate;padding:max(22px,env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left))}
+#bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+#bg img.on{opacity:1}
+#bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b3a4766 0,#0b3a4700 14%,#0b3a4700 36%,#0b3a47b8 62%,#0b3a47 100%)}
+header{font-weight:700;font-size:24px;line-height:1.2;text-shadow:0 1px 10px #06232c99}
+section{margin-top:auto;padding-top:60px;max-width:660px}
+h1{margin:0;font-weight:800;font-size:clamp(58px,min(10vw,15vh),124px);line-height:.92}
+h2{margin:.35em 0 0;font-weight:600;font-size:clamp(23px,3vw,36px);line-height:1.1}
+p{margin:.9em 0 0;max-width:56ch;font-size:clamp(17px,1.4vw,20px)}
+#facts{color:var(--soft);font-size:16px;margin-top:.5em}
+#go{display:inline-flex;align-items:center;gap:.5em;margin-top:22px;padding:.5em 1.25em .54em 1em;border-radius:12px;background:var(--beak);color:#1d1602;font-weight:800;font-size:28px;line-height:1.2;text-decoration:none}
+#go svg{width:.8em;height:.8em;fill:currentColor}
+#go:hover{background:#ffd75f}
+#go:active{transform:translateY(1px)}
+nav{display:flex;gap:14px;margin-top:28px;overflow-x:auto;padding:4px;margin-inline:-4px;scrollbar-width:thin}
+nav a,nav span{flex:none;width:196px;height:110px;border-radius:12px;overflow:hidden;position:relative;color:#fff;text-decoration:none;display:flex;align-items:flex-end;padding:9px 12px;font-weight:700;font-size:18px;line-height:1.1}
+nav a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+nav a{isolation:isolate;background:#0d4757}
+nav a:after{content:"";position:absolute;inset:40% 0 0;z-index:-1;background:linear-gradient(#0b3a4700,#0b3a47e6)}
+nav a[aria-current]{box-shadow:0 0 0 3px var(--beak)}
+nav span{align-items:center;justify-content:center;text-align:center;border:2px dashed #ffffff59;color:var(--soft);font-weight:500;font-size:16px;padding:12px 24px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:560px){section{padding-top:36vh}nav a,nav span{width:158px;height:90px;font-size:16px}nav span{font-size:15px;padding:8px 14px}#go{font-size:26px}}
+@media(max-height:560px) and (orientation:landscape){section{padding-top:0;max-width:52%}h1{font-size:52px}h2{font-size:21px;margin-top:.15em}p{font-size:15px;line-height:1.35;margin-top:.5em}#facts{display:none}#go{font-size:22px;margin-top:12px}nav{margin-top:14px}nav a,nav span{width:116px;height:62px;font-size:15px;padding:6px 9px}nav span{font-size:13px;line-height:1.15}}
+@media(prefers-reduced-motion:reduce){#bg img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div id="bg"><img class="on" src="martyn/cover.jpg" alt="" style="object-position:62% 50%"></div>
+  <header>Ігротека</header>
+  <section aria-live="polite">
+    <h1 id="t">Мартин</h1>
+    <h2 id="s">Небо над Чорноморськом</h2>
+    <p id="d">Ви — мартин на ім’я Мартин. Літайте над справжнім Чорноморськом, цупіть чебуреки, збирайте уламки лінзи маяка й зустріньте пором до шторму.</p>
+    <p id="facts">3D-пригода, комп’ютер, телефон або шолом Quest, зі звуком і голосами</p>
+    <a id="go" href="martyn/"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Грати</a>
+  </section>
+  <nav id="shelf" aria-label="Усі ігри"></nav>
+</main>
+<script>
+{
+  // Щоб додати гру: покладіть її в окрему папку й допишіть запис у games.json
+  const $ = id => document.getElementById(id);
+  let games = [], cur = -1;
+  const show = (i, focus) => {
+    const g = games[i]; if (!g || i === cur) return; cur = i;
+    $('t').textContent = g.title; $('s').textContent = g.sub || ''; $('d').textContent = g.text || '';
+    $('facts').textContent = (g.facts || []).join(', '); $('go').href = g.path;
+    const im = new Image(); im.alt = ''; im.src = g.cover; im.style.objectPosition = g.focus || '50% 50%';
+    const old = [...$('bg').children]; $('bg').append(im);
+    im.decode().catch(() => {}).then(() => { im.className = 'on'; setTimeout(() => old.forEach(o => o.remove()), 600); });
+    [...$('shelf').querySelectorAll('a')].forEach((a, k) => { k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (k === i && focus) a.focus(); });
+    history.replaceState(null, '', games.length > 1 ? '#' + g.id : location.pathname + location.search);
+  };
+  fetch('games.json', { cache: 'no-cache' }).then(r => r.json()).then(list => {
+    games = list;
+    list.forEach((g, i) => {
+      const a = document.createElement('a'), im = document.createElement('img');
+      a.href = '#' + g.id; im.src = g.tile || g.cover; im.alt = ''; a.append(im, g.title);
+      a.onclick = e => { e.preventDefault(); show(i); }; $('shelf').append(a);
+    });
+    if (list.length < 3) { const s = document.createElement('span'); s.textContent = 'Тут буде наступна гра'; $('shelf').append(s); }
+    show(Math.max(0, list.findIndex(g => '#' + g.id === location.hash)));
+  }).catch(() => {});
+  addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && games.length > 1) show((cur + d + games.length) % games.length, true); });
+}
+</script>
+</body>
+</html>
